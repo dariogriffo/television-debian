@@ -1,7 +1,5 @@
-ARG DEBIAN_DIST=bookworm
-FROM debian:$DEBIAN_DIST
+FROM debian:bookworm
 
-ARG DEBIAN_DIST
 ARG television_VERSION
 ARG BUILD_VERSION
 ARG FULL_VERSION
@@ -35,9 +33,7 @@ COPY output/copyright /output/usr/share/doc/television/
 COPY output/changelog.Debian /output/usr/share/doc/television/
 COPY output/README.md /output/usr/share/doc/television/
 
-RUN sed -i "s/DIST/$DEBIAN_DIST/" /output/usr/share/doc/television/changelog.Debian
 RUN sed -i "s/FULL_VERSION/$FULL_VERSION/" /output/usr/share/doc/television/changelog.Debian
-RUN sed -i "s/DIST/$DEBIAN_DIST/" /output/DEBIAN/control
 RUN sed -i "s/television_VERSION/$television_VERSION/" /output/DEBIAN/control
 RUN sed -i "s/BUILD_VERSION/$BUILD_VERSION/" /output/DEBIAN/control
 RUN sed -i "s/SUPPORTED_ARCHITECTURES/$ARCH/" /output/DEBIAN/control
@@ -49,4 +45,4 @@ RUN if [ -n "$PACKAGE_DEPENDS" ]; then \
         sed -i "/^PACKAGE_DEPENDS$/d" /output/DEBIAN/control; \
     fi
 
-RUN dpkg-deb --build /output /television_${FULL_VERSION}.deb
+RUN dpkg-deb -Zxz --build /output /television_${FULL_VERSION}.deb
